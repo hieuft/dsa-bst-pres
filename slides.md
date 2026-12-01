@@ -3953,7 +3953,528 @@ transition: fade
 | Dựng heap tại chỗ (`build_heap`)  | $O(N)$                                   | $O(N)$                 |
 
 ---
+layout: two-cols
+layoutClass: gap-8
 transition: fade
 ---
 
 # 4. Giải đề thi các năm cũ
+
+## 4.1. Câu 5 - hk1 - 2022-2023
+
+> **a**. Hãy vẽ cây nhị phân tìm kiếm (loại thường) mà bạn thu được sau khi thêm chuỗi khóa `C B A F G H D E` (theo đúng thứ tự đó) vào một cây nhị phân tìm kiếm rỗng
+>
+> **b**. Viết thuật toán duyệt cây và in ra các đỉnh theo thứ tự preorder, cho kết quả chạy thuật toán với input là cây kết quả của câu A
+>
+> **c**. Viết thuật toán duyệt cây để in ra các đỉnh theo thứ tự ngược lại của preorder
+
+::right::
+
+<v-switch>
+
+  <template #1>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+
+  class B,A,F,G,H,D,E nullNode;
+
+  linkStyle 0,1,2,4,5,7,9 opacity:0;
+```
+
+  </template>
+
+  <template #2>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+
+  class A,F,G,H,D,E nullNode;
+
+  linkStyle 1,2,4,5,7,9 opacity:0;
+```
+
+  </template>
+
+  <template #3>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+
+  class F,G,H,D,E nullNode;
+
+  linkStyle 1,4,5,7,9 opacity:0;
+```
+
+  </template>
+
+  <template #4>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+
+  class G,H,D,E nullNode;
+
+  linkStyle 4,5,7,9 opacity:0;
+```
+
+  </template>
+
+  <template #5>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+
+  class H,D,E nullNode;
+
+  linkStyle 4,7,9 opacity:0;
+```
+
+  </template>
+
+  <template #6>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+
+  class D,E nullNode;
+
+  linkStyle 4,7 opacity:0;
+```
+
+  </template>
+
+  <template #7>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+
+  class E nullNode;
+
+  linkStyle 7 opacity:0;
+```
+
+  </template>
+
+  <template #8>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+```
+
+  </template>
+
+  <template #9>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+```
+
+```
+preorder(node)
+  if node == null then return
+  print(node.key, " ")
+  preorder(node.left_child)
+  preorder(node.right_child)
+```
+
+```
+C B A F D E G H
+```
+
+  </template>
+
+  <template #10>
+
+```mermaid
+flowchart TD
+  A((A))
+  B((B))
+  C((C))
+  D((D))
+  E((E))
+  F((F))
+  G((G))
+  H((H))
+  Null1((12))
+  Null2((12))
+  Null3((12))
+
+  C --- B
+  C --- F
+  B --- A
+  B --- Null1
+  F --- D
+  F --- G
+  D --- Null2
+  D --- E
+  G --- Null3
+  G --- H
+
+  classDef nullNode opacity:0;
+  classDef redNode fill:#fee2e2,stroke:#b91c1c,stroke-width:3px,color:#7f1d1d
+  classDef greenNode fill:#dcfce7,stroke:#15803d,stroke-width:3px,color:#14532d
+  classDef blueNode fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+  classDef yellowNode fill:#fef08a,stroke:#ca8a04,stroke-width:3px,color:#000
+  classDef ghostNode fill:none,stroke:#999,stroke-dasharray:3 3,color:#777,font-size:12px
+
+  class Null1,Null2,Null3 nullNode;
+
+  linkStyle 3,6,8 opacity:0;
+```
+
+```
+preorder(node)
+  if node == null then return
+  preorder(node.right_child)
+  preorder(node.left_child)
+  print(node.key, " ")
+```
+
+```
+H G E D F A B C
+```
+
+  </template>
+
+</v-switch>
+
+---
+layout: two-cols
+layoutClass: gap-8
+transition: fade
+---
+
+# 4. Giải đề thi các năm cũ
+
+## 4.2. Câu 1 - hk1 - 2022-2023
+
+> Hãy tính độ phức tạp của đoạn code sau theo n đối với số lần truy nhập mảng trong trường hợp tồi nhất và tốt nhất.
+> <br/>
+> <br/>
+> Giải thích kết quả.
+> ```cpp
+> for (int k = 1; 2*k <= n; ) {
+>   int j = 2*k;
+>   if ((j < n) && (a[j] < a[j+1])) j++;
+>   if (a[k] >= a[j]) break;
+>   int temp = a[k]; a[k] = a[j]; a[j] = temp;
+>   k = j;
+> }
+> ```
+
+::right::
+
+<div v-click>
+
+### Trường hợp tốt nhất
+
+- Nút đang xét đã đảm bảo tính chất max-heap, lớn hơn cả 2 nút con của nó
+- Số lần truy cập mảng `a` là $4$ lần với $n \ge 3$
+- Độ phức tạp tốt nhất là $O(1)$
+
+### Trường hợp xấu nhất
+
+- Nút hiện tại nhỏ hơn tất cả các nút trên trường đi từ nó tới nút lá mà nó cần được đưa xuống
+- Cây có độ cao là $\log n$ nên vòng lặp chạy tối đa $\log n$ lần. Mỗi vòng lặp truy cập mảng `a` $8$ lần
+- Số lần truy cập mảng là $8 \times \log n$
+- Độ phức tạp xấu nhất là $O(\log n)$
+
+</div>

@@ -101,7 +101,7 @@ có tối đa 2 con, gọi là con trái (left child) và con phải (right chil
 
 ## 1.3. Tính chất
 
-- Số nút tối đa ở độ cao $h$ là $2^h$
+- Số nút tối đa ở độ sâu $h$ là $2^h$
 - Số nút tối đa của cây có chiều cao $h$ là $2^{h + 1} - 1$
 - Số nút tối thiểu của cây có chiều cao $h$ là $h + 1$
     
@@ -113,7 +113,7 @@ có tối đa 2 con, gọi là con trái (left child) và con phải (right chil
 
 ## 1.4. Duyệt cây
 
-- Deepth-first search (chiều sâu):
+- Depth-first search (chiều sâu):
   - preorder: gốc $\rightarrow$ trái $\rightarrow$ phải
   - inorder: trái $\rightarrow$ gốc $\rightarrow$ phải
   - postorder: trái $\rightarrow$ phải $\rightarrow$ gốc
@@ -2001,11 +2001,13 @@ transition: fade
 
 ## 2.4. Đánh giá độ phức tạp
 
-| Thao tác | Độ phức tạp trung bình | Worst-case |
-|----------|------------------------|------------|
-| Tìm kiếm | $O(\log N)$           | $O(N)$     |
-| Chèn/Sửa | $O(\log N)$           | $O(N)$     |
-| Xóa      | $O(\log N)$           | $O(N)$     |
+Độ phức tạp không gian để lưu trữ cây: $O(N)$
+
+| Thao tác | Thời gian trung bình | Thời gian xấu nhất | Không gian trung bình | Không gian xấu nhất |
+|----------|------------------------|------------|------------------|-----|
+| Tìm kiếm | $O(\log N)$           | $O(N)$     | $O(\log N)$ | $O(N)$ |
+| Chèn/Sửa | $O(\log N)$           | $O(N)$     | $O(\log N)$ | $O(N)$ |
+| Xóa      | $O(\log N)$           | $O(N)$     | $O(\log N)$ | $O(N)$ |
 
 ---
 
@@ -3942,15 +3944,15 @@ transition: fade
 
 ## 3.3. Đánh giá độ phức tạp
 
-| Thao tác                          | Thời gian (Trường hợp xấu nhất)          | Thời gian (Trung bình) |
-|-----------------------------------|------------------------------------------|------------------------|
-| `swim(k)`                         | $O(\log N)$                              | $O(1)$                 |
-| `sink(k)`                         | $O(\log N)$                              | $O(\log N)$            |
-| Chèn (`insert`)                   | $O(\log N)$                              | $O(1)$                 |
-| Xóa max (`del_max`)               | $O(\log N)$                              | $O(\log N)$            |
-| Tìm kiếm phần tử bất kỳ           | $O(N)$                                   | $O(N)$                 |
-| Xóa phần tử bất kỳ                | $O(N)$ (hoặc $O(\log N)$ nếu biết index) | $O(N)$                 |
-| Dựng heap tại chỗ (`build_heap`)  | $O(N)$                                   | $O(N)$                 |
+| Thao tác                          | Thời gian xấu nhất          | Thời gian trung bình | Không gian |
+|-----------------------------------|------------------------------------------|------------------------|---|
+| `swim(k)`                         | $O(\log N)$                              | $O(1)$                 | $O(1)$ |
+| `sink(k)`                         | $O(\log N)$                              | $O(\log N)$            | $O(1)$ |
+| Chèn (`insert`)                   | $O(\log N)$                              | $O(1)$                 | $O(1)$ |
+| Xóa max (`del_max`)               | $O(\log N)$                              | $O(\log N)$            | $O(1)$ | 
+| Tìm kiếm phần tử bất kỳ           | $O(N)$                                   | $O(N)$                 | $O(1)$ |
+| Xóa phần tử bất kỳ                | $O(N)$ (hoặc $O(\log N)$) | $O(N)$                 | $O(1)$ | 
+| Dựng heap tại chỗ (`build_heap`)  | $O(N)$                                   | $O(N)$                 | $O(1)$ |
 
 ---
 layout: two-cols
@@ -4421,10 +4423,10 @@ flowchart TD
 ```
 
 ```
-preorder(node)
+reverse_preorder(node)
   if node == null then return
-  preorder(node.right_child)
-  preorder(node.left_child)
+  reverse_preorder(node.right_child)
+  reverse_preorder(node.left_child)
   print(node.key, " ")
 ```
 
